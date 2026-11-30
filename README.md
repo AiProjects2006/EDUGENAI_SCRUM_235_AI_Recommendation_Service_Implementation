@@ -5,9 +5,12 @@ Java Spring Boot microservice on port `8089` coordinating the downstream **Perso
 ## Tech Stack
 - Java 17 & Spring Boot `3.5.16`
 - Spring Data JPA + MySQL (`recommendation_db`)
-- Spring Data Redis (`redis://localhost:6379`)
-- Spring `RestClient` HTTP integration with the Python Personalized Recommendation Tool
-- Springdoc OpenAPI / Swagger UI (`/swagger-ui.html`)
+- Spring Boot Web, Spring Data JPA + MySQL (`recommendation_db`), Spring Data Redis, and `RestClient` Python tool integration (`/api/v1/recommendations/...`)
+
+## Implemented Feature Branches
+
+1. `feature/setup-and-entities`: `pom.xml`, `application.yml` (`8089`, MySQL, Redis), `Dockerfile`, JPA entities (`StudentLearningProfileEntity`, `RecommendationEntity`, `RecommendationFeedbackEntity`), repositories, and DTOs
+2. `feature/recommendation-tool-client`: `PersonalizedRecommendationToolClient` (`RestClient` HTTP client + `RecommendationToolFallbackFactory` resilience fallback + `MockRestServiceServer` tests)
 
 ## Run Locally
 
