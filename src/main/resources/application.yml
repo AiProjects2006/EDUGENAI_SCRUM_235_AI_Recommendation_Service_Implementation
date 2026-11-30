@@ -1,0 +1,45 @@
+server:
+  port: ${SERVER_PORT:8089}
+
+spring:
+  application:
+    name: ai-recommendation-service
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/recommendation_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:new_password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      database: ${REDIS_DB:0}
+      timeout: 2000ms
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+recommendation:
+  tool:
+    base-url: ${RECOMMENDATION_TOOL_URL:http://localhost:8001}
+    connect-timeout-ms: ${RECOMMENDATION_TOOL_CONNECT_TIMEOUT_MS:2500}
+    read-timeout-ms: ${RECOMMENDATION_TOOL_READ_TIMEOUT_MS:8000}
+  cache:
+    ttl-seconds: ${RECOMMENDATION_CACHE_TTL_SECONDS:900}
+  notification:
+    base-url: ${NOTIFICATION_SERVICE_URL:http://localhost:8085}
+  cors:
+    allowed-origin-patterns:
+      - ${CORS_ALLOWED_ORIGIN_PATTERNS:http://localhost:*}
+      - http://127.0.0.1:*
