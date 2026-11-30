@@ -11,6 +11,7 @@ Java Spring Boot microservice on port `8089` coordinating the downstream **Perso
 
 1. `feature/setup-and-entities`: `pom.xml`, `application.yml` (`8089`, MySQL, Redis), `Dockerfile`, JPA entities (`StudentLearningProfileEntity`, `RecommendationEntity`, `RecommendationFeedbackEntity`), repositories, and DTOs
 2. `feature/recommendation-tool-client`: `PersonalizedRecommendationToolClient` (`RestClient` HTTP client + `RecommendationToolFallbackFactory` resilience fallback + `MockRestServiceServer` tests)
+3. `feature/recommendation-db-and-redis-cache`: `RecommendationPersistenceService` (MySQL/JPA persistence + sticky `DISMISSED` status + feedback) and `RecommendationCacheService` (`rec:user:{userId}:v1`, TTL, and invalidation)
 
 ## Run Locally
 

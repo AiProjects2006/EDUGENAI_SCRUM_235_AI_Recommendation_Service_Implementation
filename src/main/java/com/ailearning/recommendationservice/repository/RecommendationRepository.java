@@ -29,6 +29,10 @@ public interface RecommendationRepository extends JpaRepository<RecommendationEn
 
     Optional<RecommendationEntity> findFirstByRecommendationId(String recommendationId);
 
-    @Modifying
-    void deleteByUserIdAndStatusNot(Long userId, RecommendationStatus status);
+    @Modifying(flushAutomatically = true, clearAutomatically = true)
+    @Query("delete from RecommendationEntity r where r.userId = :userId and r.status <> :status")
+    void deleteByUserIdAndStatusNot(
+            @Param("userId") Long userId,
+            @Param("status") RecommendationStatus status
+    );
 }
