@@ -39,3 +39,7 @@ recommendation:
     ttl-seconds: ${RECOMMENDATION_CACHE_TTL_SECONDS:900}
   notification:
     base-url: ${NOTIFICATION_SERVICE_URL:http://localhost:8085}
+  cors:
+    allowed-origin-patterns:
+      - ${CORS_ALLOWED_ORIGIN_PATTERNS:http://localhost:*}
+      - http://127.0.0.1:*

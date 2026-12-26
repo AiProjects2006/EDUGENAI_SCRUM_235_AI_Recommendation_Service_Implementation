@@ -13,6 +13,7 @@ Java Spring Boot microservice on port `8089` coordinating the downstream **Perso
 2. `feature/recommendation-tool-client`: `PersonalizedRecommendationToolClient` (`RestClient` HTTP client + `RecommendationToolFallbackFactory` resilience fallback + `MockRestServiceServer` tests)
 3. `feature/recommendation-db-and-redis-cache`: `RecommendationPersistenceService` (MySQL/JPA persistence + sticky `DISMISSED` status + feedback) and `RecommendationCacheService` (`rec:user:{userId}:v1`, TTL, and invalidation)
 4. `feature/recommendation-processing`: `RecommendationProcessingService` (cache-first lookup, sticky dismissed-ID filtering & rank re-indexing, Python tool invocation, DB persistence, Redis cache warm-up, feedback handling, and activity-completed cache invalidation)
+5. `feature/recommendation-rest-api`: `RecommendationController`, `HealthController`, `CorsConfig`, and `GlobalExceptionHandler` exposing `/health`, `/api/v1/recommendations/user/{userId}`, `/generate`, `/profile`, `/{recommendationId}/feedback`, and `/events/activity-completed` on port `8089`
 
 ## Run Locally
 
